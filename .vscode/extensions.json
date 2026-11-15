@@ -3,11 +3,11 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
-    "formulahendry.auto-rename-tag",
     "nextpress.nextpress-snippets",
     "abdulowhab.json-to-ts-type",
     "tomoki1207.pdf",
     "humao.rest-client",
-    "yoavbls.pretty-ts-errors"
+    "yoavbls.pretty-ts-errors",
+    "shd101wyy.markdown-preview-enhanced"
   ]
 }

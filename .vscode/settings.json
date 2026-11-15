@@ -10,8 +10,13 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "always"
   },
-  "markdown.preview.scrollPreviewWithEditor": false,
-  "markdown.preview.scrollEditorWithPreview": false,
+
+  // zárójelek, idézőjelek és tag-ek kezelése: 
+  "editor.autoClosingBrackets": "beforeWhitespace",
+  "editor.autoClosingQuotes": "beforeWhitespace",
+  "js/ts.autoClosingTags.enabled": true,
+  "editor.linkedEditing": true, // "szinkron" javítás
+
   "files.eol": "\n",
   "eslint.validate": ["typescript", "react", "typescriptreact", "javascript", "javascriptreact"],
   "tailwindCSS.experimental.classRegex": [["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]],
