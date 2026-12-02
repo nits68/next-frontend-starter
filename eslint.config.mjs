@@ -2,7 +2,6 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
-import reactPlugin from "eslint-plugin-react";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 
 const eslintConfig = defineConfig([
@@ -10,8 +9,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
   prettier,
   {
+    // The "react" plugin is registered by eslint-config-next for these files only
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     plugins: {
-      react: reactPlugin,
       "simple-import-sort": simpleImportSort,
     },
     rules: {

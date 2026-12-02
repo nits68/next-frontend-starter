@@ -163,7 +163,7 @@ Majd interaktív lépések:
 ### 1.3 Prettier és ESLint kiegészítők telepítése, beállítása, elemek (osztályok, property-k, importok) sorba rendezése
 
 ```
-npm i -D prettier prettier-plugin-tailwindcss eslint-config-prettier eslint-plugin-react eslint-plugin-simple-import-sort
+npm i -D prettier prettier-plugin-tailwindcss eslint-config-prettier eslint-plugin-simple-import-sort
 ```
 
 **prettier.config.cjs** állomány létrehozása(másolása) a projekt főkönyvtárába
@@ -206,7 +206,6 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
-import reactPlugin from "eslint-plugin-react";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 
 const eslintConfig = defineConfig([
@@ -214,13 +213,14 @@ const eslintConfig = defineConfig([
   ...nextTs,
   prettier,
   {
+    // The "react" plugin is registered by eslint-config-next for these files only
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     plugins: {
-      react: reactPlugin,
       "simple-import-sort": simpleImportSort,
     },
     rules: {
-      "simple-import-sort/imports": "error",
-      "simple-import-sort/exports": "error",
+      "simple-import-sort/imports": "warn",
+      "simple-import-sort/exports": "warn",
       "react/jsx-sort-props": [
         1,
         {
@@ -247,6 +247,16 @@ const eslintConfig = defineConfig([
 ]);
 
 export default eslintConfig;
+```
+
+Az `eslint-config-next` által használt `eslint-plugin-import`, `eslint-plugin-jsx-a11y` és `eslint-plugin-react` hivatalosan még csak az ESLint 9-et támogatja, ezért ESLint 10 mellett az `npm i` „ERESOLVE overriding peer dependency” figyelmeztetéseket ír ki. Ezek elnémításához a **package.json**-ba:
+
+```
+"overrides": {
+  "eslint-plugin-import": { "eslint": "$eslint" },
+  "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+  "eslint-plugin-react": { "eslint": "$eslint" }
+}
 ```
 
 [További opciók - GitHub link](https://github.com/tailwindlabs/prettier-plugin-tailwindcss)
