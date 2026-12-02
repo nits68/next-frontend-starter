@@ -110,6 +110,7 @@ Majd interaktív lépések:
     "source.fixAll.eslint": "always"
   },
   "files.eol": "\n",
+  "files.associations": { "*.css": "tailwindcss" }, // Tailwind v4 at-rule-ok (@plugin, @custom-variant) felismerése
   "eslint.validate": ["typescript", "react", "typescriptreact", "javascript", "javascriptreact"],
   "tailwindCSS.experimental.classRegex": [["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]],
   "prettier.enableDebugLogs": false,
